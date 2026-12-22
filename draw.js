@@ -18,7 +18,7 @@ function example(a){
  let n=seed%2+3;
  for(let i=0;i<n;i++){let y=32+i*116/(n-1);path('M100 '+y+'h25m110 0h24');block(125,y-14,110,28,i+1,'Unit 0'+(i+1));dot(100,y,2,dark);dot(259,y,2,dark)}break}
  case 2:{
- path('M60 43V90H140M60 90V138H138M220 90H293V43M220 138H293V90M180 67V43M176 47l4 -4 4 4M289 47l4 -4 4 4M133 134l5 4 -5 4');
+ path('M60 43V76M102 90H140M180 113V124M222 138H293V104M220 90H251M180 67V43M222 29H251M293 76V43M176 47l4 -4 4 4M289 47l4 -4 4 4M135 86l5 4 -5 4M176 120l4 4 4 -4M246 86l5 4 -5 4');
  block(18,15,84,28,0,'Source');block(138,15,84,28,1,'Update');block(251,15,84,28,2,'Output');block(18,76,84,28,1,'Encode');block(138,124,84,28,3,'Compute');block(251,76,84,28,0,'Decode');
  path('M140 90L180 67 220 90 180 113Z',dark,1,'#f4f7f6');text(180,93,'Test');break}
  case 3:{
