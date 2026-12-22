@@ -102,3 +102,32 @@ function ready(rows){
  filter()
 }
 fetch('./catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(ready).catch(()=>{$('count').textContent='数据暂未载入，请刷新重试。'});
+
+let selectedVaultLink,connecting=false;
+async function openVault(link){
+ if(connecting)return;
+ selectedVaultLink=link;
+ connecting=true;
+ const old=link.textContent,controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),5500);
+ link.textContent='正在连接…';
+ $('again').disabled=true;
+ try{
+  const res=await fetch('https://vault.ycke.cn/availability',{credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal});
+  if(!res.ok||(await res.json()).service!=='ycke-vault')throw Error();
+  $('unavailable').close();
+  location.assign(link.href);
+ }catch{
+  if(!$('unavailable').open)$('unavailable').showModal();
+ }finally{
+  clearTimeout(timeout);connecting=false;link.textContent=old;$('again').disabled=false;
+ }
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="https://vault.ycke.cn/"]');
+ if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();openVault(link)
+});
+$('stay').onclick=()=>$('unavailable').close();
+$('again').onclick=()=>openVault(selectedVaultLink);
+$('localInstead').onclick=()=>{$('unavailable').close();$('detail').close();$('personal').click()};

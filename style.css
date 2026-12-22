@@ -41,3 +41,4 @@ dialog{border:none;border-radius:15px;width:min(92%,800px);padding:25px;color:va
 footer #personal{background:#e2ede7;color:var(--ink);font-size:13px}
 @media(max-width:600px){.bar nav a.vault{font-size:14px;padding:10px 12px}.bar nav{gap:10px}.hero p{font-size:clamp(11px,3.4vw,13px)}}
 @media(max-width:360px){.brand{font-size:16px}.brand img{width:23px;margin-right:0}.bar nav a.vault{padding:9px}.bar nav{font-size:13px;gap:7px}}
+#unavailable{width:min(92%,440px)}#unavailable .bottom{font-size:14px;flex-wrap:wrap}#unavailable button{white-space:nowrap}

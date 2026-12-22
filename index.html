@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://vault.ycke.cn; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="description" content="从 979 篇芯片与电子设计论文中探索 2,000 组图型和配色。检索论文，复制色值，下载原创 SVG 示例。">
-<title>芯片论文图谱 · YCKE Figures</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=login2">
-<script defer src="draw.js"></script><script defer src="app.js?v=login2"></script></head>
+<title>芯片论文图谱 · YCKE Figures</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=login3">
+<script defer src="draw.js"></script><script defer src="app.js?v=login3"></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" alt="">YCKE <span>Figures</span></a><nav><button id="saved">♡ 收藏 <b id="amount">0</b></button><a class="main vault" href="https://vault.ycke.cn/">登录看原图</a><a href="https://ycke.cn/">主站 ↗</a></nav></div></header>
 <main class="wrap">
@@ -19,4 +19,7 @@
 </main>
 <dialog id="detail" aria-label="论文与配色"><div id="panel"></div><div class="bottom"><button id="back">← 上一项</button><button id="leave">关闭</button><button id="forward">下一项 →</button></div></dialog>
 <dialog id="local"><h2>在这台设备上看原图</h2><p>如果你有「芯片论文精选2000」文件夹，可在此选择它。浏览器只会读取匹配编号的 PNG，在本页展示，刷新后自动断开。</p><p>文件不会上传。未匹配的条目仍显示原创示例。</p><div class="bottom"><button id="cancel">取消</button><button id="detach">断开</button><button class="main" id="attach">选择图集文件夹</button></div></dialog>
-<div id="toast" role="status" hidden></div></body></html>
+<dialog id="unavailable" aria-label="原图馆连接提示"><h2>暂时无法连接原图馆</h2>
+<p>请稍后再试。公开配色仍可浏览，如果这台设备上有图集，也可以直接查看本地原图。</p>
+<div class="bottom"><button id="stay">继续浏览</button><button id="localInstead">本地原图</button><button class="main" id="again">重新连接</button></div></dialog>
+<div id="toast"  role="status" hidden></div></body></html>
