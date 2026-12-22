@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="description" content="从 979 篇芯片与电子设计论文中探索 2,000 组图型和配色。检索论文，复制色值，下载原创 SVG 示例。">
-<title>芯片论文图谱 · YCKE Figures</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script defer src="draw.js"></script><script defer src="app.js"></script></head>
+<title>芯片论文图谱 · YCKE Figures</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=login1">
+<script defer src="draw.js"></script><script defer src="app.js?v=login1"></script></head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" alt="">YCKE <span>Figures</span></a><nav><button id="saved">♡ 收藏 <b id="amount">0</b></button><button id="personal">本地原图</button><a href="https://ycke.cn/">主站 ↗</a></nav></div></header>
+<header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" alt="">YCKE <span>Figures</span></a><nav><button id="saved">♡ 收藏 <b id="amount">0</b></button><a class="main vault" href="https://120.79.193.0/">登录看原图</a><a href="https://ycke.cn/">主站 ↗</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div><small>CHIP DESIGN  /  FIGURE INDEX</small><h1>芯片论文图谱<span>.</span></h1><p>979 篇论文　·　20 个会议与期刊　·　2,000 组配色</p></div>
 <div class="find"><label><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg><input type="search" id="search" aria-label="搜索" placeholder="搜索论文、作者、DOI 或色值"></label>
@@ -15,7 +15,7 @@
 <section id="results"><div class="controls"><select id="venue" aria-label="会议与期刊"><option value="">全部刊会</option></select><select id="year" aria-label="年份"><option value="">全部年份</option></select><select id="tone" aria-label="色系"><option value="">全部色系</option></select><select id="sort" aria-label="排序"><option value="">推荐顺序</option><option value="year">最新发表</option><option value="no">按编号</option></select><button id="clear">重置</button></div>
 <div class="stat"><strong id="count" aria-live="polite">正在载入…</strong><span id="hint">图形为原创配色示例，数据仅作演示</span></div>
 <div id="grid"></div><div class="stat" id="empty" hidden>没有匹配的条目，请调整筛选条件。</div><nav id="pager"></nav></section></div>
-<footer>YCKE Figures　 /　 2003–2026　 ·　 收录题录与近似配色，图号可能因论文版本而异。原始图表请查阅论文。收藏保存在本浏览器。</footer>
+<footer><button id="personal">本地原图</button>　 YCKE Figures　 /　 2003–2026　 ·　 收录题录与近似配色，图号可能因论文版本而异。原始图表请查阅论文。收藏保存在本浏览器。</footer>
 </main>
 <dialog id="detail" aria-label="论文与配色"><div id="panel"></div><div class="bottom"><button id="back">← 上一项</button><button id="leave">关闭</button><button id="forward">下一项 →</button></div></dialog>
 <dialog id="local"><h2>在这台设备上看原图</h2><p>如果你有「芯片论文精选2000」文件夹，可在此选择它。浏览器只会读取匹配编号的 PNG，在本页展示，刷新后自动断开。</p><p>文件不会上传。未匹配的条目仍显示原创示例。</p><div class="bottom"><button id="cancel">取消</button><button id="detach">断开</button><button class="main" id="attach">选择图集文件夹</button></div></dialog>
